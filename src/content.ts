@@ -7,17 +7,27 @@ export const profile = {
 }
 
 export const impact = [
-  { value: '30%', label: 'Faster page loads' },
-  { value: '30%', label: 'Higher user satisfaction' },
-  { value: '25%', label: 'Increase in test coverage' },
-  { value: '5+', label: 'Developers led' },
+  { value: '56–62%', label: 'Reduction in build time' },
+  { value: '~90%', label: 'Code coverage, up from 40%' },
+  { value: '12+', label: 'Organization-wide AI skills' },
+  { value: '4', label: 'Legacy workflows migrated' },
 ]
 
 export const experience = [
-  { company: 'JPMorganChase', role: 'Software Engineer 2', dates: 'May 2025 — Present', current: true, mark: 'JPMC', details: ['Develop and maintain front-end applications using React.js, TypeScript and JavaScript.', 'Build reusable UI components and integrate APIs for responsive web experiences.', 'Collaborate with engineering and product teams on testing, code quality and feature delivery.'] },
+  {
+    company: 'JPMorganChase', role: 'Software Engineer 2', dates: 'May 2025 — Present', current: true, mark: 'JPMC',
+    details: [
+      'Core developer and technical lead for four legacy Java-based workflows migrated to React 19 in an enterprise banking application, improving responsiveness and usability.',
+      'Delivered two end-to-end features and reusable Storybook components using TypeScript, XState and micro-frontend architecture; contributed to accessibility and production-ready business logic.',
+      'Optimized build pipelines, reducing build time from 45 minutes to approximately 17–20 minutes (56–62%); increased overall code coverage from 40% to nearly 90% with Jest and React Testing Library.',
+      'Led a team of three developers, mentored junior engineers, reviewed code and collaborated with cross-functional teams to resolve blockers; contributed to 5+ releases and deployments.',
+      'Developed 8+ team-focused and 12+ organization-wide AI agent skills adopted by multiple teams; one API integration workflow went from roughly half a day to 15 minutes.',
+      'Contributed to security readiness and vulnerability reviews, AI workshops and knowledge-sharing; placed 21st individually in the internal JPMC AWS AI League.',
+    ],
+  },
   { company: 'Accenture', role: 'Application Development Senior Analyst', dates: 'Jun 2024 — May 2025', mark: 'A', details: ['Led 5+ developers delivering React.js and Node.js applications for 2+ core projects on AWS Lambda.', 'Integrated REST and GraphQL APIs, improving interaction speed by 20% and reducing page load time by 30%.', 'Increased unit test coverage by 25% and reduced bugs by 20%; improved user satisfaction by 30% and retention by 20%.'] },
   { company: 'Accenture', role: 'Application Development Analyst', dates: 'Feb 2022 — Jun 2024', mark: 'A', details: ['Built reusable React.js and Redux Toolkit components documented in Storybook.', 'Managed 15+ repositories; reduced automated alerts to single digits.', 'Reduced AWS costs by 15% through resource management.'] },
-  { company: 'Infosys', role: 'React.js Developer', dates: 'Nov 2020 — Feb 2022', mark: 'I', details: ['Built 15+ responsive React components and integrated 10+ REST APIs, cutting data latency by 20%.', 'Created and executed 50+ unit and integration tests, increasing test coverage by 25%.'] },
+  { company: 'Infosys', role: 'Systems Engineer (React.js Developer)', dates: 'Nov 2020 — Feb 2022', mark: 'I', details: ['Built 15+ responsive React components and integrated 10+ REST APIs, cutting data latency by 20%.', 'Created and executed 50+ unit and integration tests, increasing test coverage by 25%.'] },
 ]
 
 export const internships = [
@@ -26,12 +36,12 @@ export const internships = [
 ]
 
 export const skills = [
-  { title: 'Frontend engineering', items: ['React.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Material UI', 'SASS', 'Styled Components', 'Responsive UI', 'Accessibility'] },
-  { title: 'State & data', items: ['Redux Toolkit', 'Redux', 'Context API', 'Zustand', 'React Query', 'REST APIs', 'GraphQL'] },
+  { title: 'Frontend engineering', items: ['React.js (19)', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Material UI', 'SASS', 'Styled Components', 'Responsive UI', 'Accessibility', 'Micro-frontends'] },
+  { title: 'State & data', items: ['XState', 'Redux Toolkit', 'Redux', 'Context API', 'Zustand', 'React Query', 'REST APIs', 'GraphQL'] },
   { title: 'Backend & APIs', items: ['Node.js', 'Express.js', 'MongoDB', 'REST', 'WebSockets'] },
-  { title: 'Testing & tooling', items: ['Jest', 'React Testing Library', 'Cypress', 'Git', 'Vite', 'Webpack', 'Storybook', 'Figma', 'CI/CD'] },
+  { title: 'Testing & tooling', items: ['Jest', 'React Testing Library', 'Cypress', 'Git', 'Vite', 'Webpack', 'Storybook', 'Figma', 'CI/CD', 'Code quality & security'] },
   { title: 'Cloud & delivery', items: ['AWS', 'Azure', 'Google Cloud', 'Azure DevOps', 'Agile / Scrum', 'Jira'] },
-  { title: 'AI-assisted engineering', items: ['AI agents', 'Agentic workflows', 'Workflow automation', 'Human-led code review'] },
+  { title: 'AI-assisted engineering', items: ['Claude', 'GitHub Copilot', 'AI agents', 'Agentic skills', 'Workflow automation', 'Human-led code review'] },
 ]
 
 export const certifications = [
@@ -42,6 +52,7 @@ export const certifications = [
 ]
 
 export const awards = [
+  { title: 'JPMC AWS AI League', text: 'Ranked 21st individually in the organization-wide AI competition.', date: 'JPMorganChase' },
   { title: 'Tech Star Award', text: 'Recognition for the top 1% of Accenture technology practitioners, as reported in my professional profile.', date: 'Jul 2024' },
   { title: 'APEX Award', text: 'Recognized for exceptional leadership, performance and impactful results.', date: 'Mar 2023' },
   { title: 'IS Elite Advocate', text: 'Recognized for leadership and promoting engineering best practices.', date: 'FY23 & FY24' },

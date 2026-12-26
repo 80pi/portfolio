@@ -1,55 +1,71 @@
-"""Generate a public-safe one-page PDF résumé (no phone or email)."""
+"""Generate the one-page, public-safe resume (no phone number or email)."""
 from pathlib import Path
+from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+from reportlab.platypus import SimpleDocTemplate, Paragraph
 from reportlab.lib.pagesizes import A4
 
-root = Path(__file__).resolve().parents[1]
-out = root / 'public' / 'gopi-tammana-resume.pdf'
-navy = colors.HexColor('#0f172a')
-blue = colors.HexColor('#0369a1')
-gray = colors.HexColor('#475569')
-styles = getSampleStyleSheet()
-styles.add(ParagraphStyle('Name', fontName='Helvetica-Bold', fontSize=20, leading=25, textColor=navy, alignment=TA_CENTER, spaceAfter=3))
-styles.add(ParagraphStyle('Subtitle', fontName='Helvetica', fontSize=10, leading=14, textColor=gray, alignment=TA_CENTER, spaceAfter=7))
-styles.add(ParagraphStyle('Section', fontName='Helvetica-Bold', fontSize=10, leading=14, textColor=blue, spaceBefore=9, spaceAfter=3))
-styles.add(ParagraphStyle('BodyTextSmall', fontName='Helvetica', fontSize=9, leading=12, textColor=navy, spaceAfter=3))
-styles.add(ParagraphStyle('Role', fontName='Helvetica-Bold', fontSize=9.7, leading=13, textColor=navy, spaceBefore=5, spaceAfter=2))
-story=[]
-def add(text, style='BodyTextSmall'): story.append(Paragraph(text, styles[style]))
-def section(name): add(name.upper(), 'Section')
-def role(name, details):
-    add(name, 'Role')
-    for point in details: add('&#8226; ' + point)
+OUT = Path(__file__).resolve().parents[1] / 'public' / 'gopi-tammana-resume.pdf'
+INK = colors.HexColor('#111827')
+ACCENT = colors.HexColor('#075985')
+STYLES = {
+    'name': ParagraphStyle('name', fontName='Helvetica-Bold', fontSize=19, leading=22, textColor=INK, alignment=TA_CENTER),
+    'subtitle': ParagraphStyle('subtitle', fontName='Helvetica', fontSize=10, leading=13, alignment=TA_CENTER, textColor=INK, spaceAfter=4),
+    'section': ParagraphStyle('section', fontName='Helvetica-Bold', fontSize=10.7, leading=13, textColor=ACCENT, spaceBefore=7, spaceAfter=3, keepWithNext=True),
+    'role': ParagraphStyle('role', fontName='Helvetica-Bold', fontSize=10.5, leading=13.3, textColor=INK, spaceBefore=4, spaceAfter=2, keepWithNext=True),
+    'body': ParagraphStyle('body', fontName='Helvetica', fontSize=10.5, leading=13.2, textColor=INK, spaceAfter=2.5),
+    'bullet': ParagraphStyle('bullet', fontName='Helvetica', fontSize=10.5, leading=13.2, textColor=INK, leftIndent=9, bulletIndent=0, spaceAfter=2.2),
+}
+story = []
 
-add('GOPI VENKATA AJAY TAMMANA', 'Name')
-add('Software Engineer 2 | React.js &amp; TypeScript | Hyderabad, India<br/><link href="https://www.linkedin.com/in/gopi-venkata-ajay-tammana/" color="#0369a1">LinkedIn</link> &nbsp;·&nbsp; <link href="https://github.com/80pi" color="#0369a1">GitHub</link>', 'Subtitle')
+def add(text, style='body'):
+    story.append(Paragraph(text, STYLES[style]))
+
+def paragraph(text):
+    add(escape(text))
+
+def section(name):
+    add(escape(name.upper()), 'section')
+
+def role(title, bullets):
+    add(escape(title), 'role')
+    for bullet in bullets:
+        story.append(Paragraph(escape(bullet), STYLES['bullet'], bulletText='•'))
+
+add('GOPI VENKATA AJAY TAMMANA', 'name')
+add('Senior Front-End Developer | React.js &amp; TypeScript | Hyderabad, India<br/><link href="https://www.linkedin.com/in/gopi-venkata-ajay-tammana/" color="#075985">LinkedIn</link> &nbsp;|&nbsp; <link href="https://github.com/80pi" color="#075985">GitHub</link>', 'subtitle')
 section('Professional summary')
-add('Front-end engineer with 6+ years of experience building scalable, responsive and accessible applications. Strong in React, TypeScript, state management, API integration, automated testing, performance optimization and team collaboration. Uses AI-assisted engineering workflows with human-led review.')
-section('Experience')
-role('JPMorganChase | Software Engineer 2 | May 2025 – Present', [
-'Develop and maintain React.js and TypeScript front-end applications; build reusable UI components and integrate APIs.',
-'Collaborate with engineering and product teams on testing, code quality and feature delivery.'])
-role('Accenture | Application Development Senior Analyst | Jun 2024 – May 2025', [
-'Led 5+ developers delivering React.js and Node.js applications for 2+ core projects deployed on AWS Lambda.',
-'Improved interaction speed by 20% and reduced page loads by 30% through REST and GraphQL integration.',
-'Increased unit test coverage by 25%, reduced bugs by 20%, and improved user satisfaction by 30%.'])
-role('Accenture | Application Development Analyst | Feb 2022 – Jun 2024', [
-'Built reusable React.js and Redux Toolkit components documented in Storybook; managed 15+ repositories.',
-'Reduced automated alerts to single digits and AWS costs by 15% through resource management.'])
-role('Infosys | React.js Developer | Nov 2020 – Feb 2022', [
-'Created 15+ responsive React components, integrated 10+ APIs and reduced data latency by 20%.',
-'Created and executed 50+ unit and integration tests, increasing coverage by 25%.'])
-add('Earlier internships: Infosys – Frontend Developer (Feb–Mar 2020); Swecha Telangana – Frontend Web Developer (Aug 2019–Jan 2020).')
+paragraph('Front-end engineer with 6+ years of experience delivering scalable, accessible React applications. Strong in React 19, TypeScript, XState, micro-frontends, reusable components, automated testing and CI/CD. Combines technical leadership with AI-driven development and human-led review.')
+section('Professional experience')
+role('JPMorganChase | Software Engineer 2 | May 2025 - Present', [
+    'Core developer and technical lead for four legacy Java-based workflows migrated to React 19 in an enterprise banking application, improving responsiveness and usability.',
+    'Delivered two end-to-end features and widely reused Storybook components using TypeScript, XState and micro-frontends; contributed to accessible production-ready UI and business logic.',
+    'Reduced build time from 45 minutes to approximately 17-20 minutes (56-62%) and increased overall code coverage from 40% to nearly 90% with Jest and React Testing Library.',
+    'Led three developers, mentored junior engineers, reviewed code, resolved cross-functional blockers and contributed to 5+ releases and deployments.',
+    'Developed 8+ team-focused and 12+ organization-wide AI agent skills, adopted across multiple teams; reduced one API integration workflow from roughly half a day to 15 minutes.',
+    'Contributed to security readiness, AI workshops and organization-wide knowledge sharing; ranked 21st individually in the JPMC AWS AI League.',
+])
+role('Accenture | Application Development Senior Analyst | Jun 2024 - May 2025', [
+    'Led 5+ developers delivering React.js and Node.js applications for 2+ core projects on AWS Lambda; improved user satisfaction by 30% and retention by 20%.',
+    'Improved API interaction speed by 20%, reduced page load time by 30%, increased unit test coverage by 25% and reduced bugs by 20%.',
+])
+role('Accenture | Application Development Analyst | Feb 2022 - Jun 2024', [
+    'Built reusable React.js components; managed 15+ repositories, reduced automated alerts to single digits and reduced AWS resource costs by 15%.',
+])
+role('Infosys | Systems Engineer (React.js Developer) | Nov 2020 - Feb 2022', [
+    'Built 15+ responsive React components and integrated 10+ REST APIs, reducing data latency by 20%; created 50+ tests and increased test coverage by 25%.',
+])
 section('Technical skills')
-add('<b>Frontend:</b> React.js, TypeScript, JavaScript, HTML, CSS, Redux Toolkit, Zustand, Context API, React Query, Tailwind CSS, Material UI, SASS.<br/><b>Backend &amp; data:</b> Node.js, Express.js, REST, GraphQL, MongoDB, WebSockets.<br/><b>Quality &amp; tooling:</b> Jest, React Testing Library, Cypress, Vite, Webpack, Storybook, Git, CI/CD, Figma, AI-assisted engineering.<br/><b>Cloud:</b> AWS, Azure, Google Cloud.')
-section('Certifications &amp; recognition')
-add('Google Associate Cloud Engineer (Feb 2025); Microsoft Azure Developer Associate (May 2024); AWS Certified Cloud Practitioner (Oct 2023); Microsoft Azure Fundamentals (Dec 2021).')
-add('Accenture Tech Star Award (Jul 2024); APEX Award (Mar 2023); IS Elite Advocate (FY23 &amp; FY24).')
+add('<b>Frontend:</b> React 19, TypeScript, JavaScript, HTML5, CSS3, XState, Redux Toolkit, Zustand, Context API, React Query, Micro-frontends, Storybook, Material UI, Tailwind CSS, Accessibility.')
+add('<b>Quality &amp; delivery:</b> Jest, React Testing Library, Cypress, Git, Vite, Webpack, CI/CD, AI agents, Claude, GitHub Copilot. <b>APIs &amp; cloud:</b> REST, GraphQL, Node.js, Express.js, AWS, Azure, Google Cloud.')
+section('Certifications and recognition')
+paragraph('Google Associate Cloud Engineer (2025); Microsoft Azure Developer Associate AZ-204 (2024); AWS Certified Cloud Practitioner (2023); Microsoft Azure Fundamentals AZ-900 (2021).')
+paragraph('Accenture Tech Star Award; APEX Award; IS Elite Advocate (FY23 & FY24).')
 section('Education')
-add('B.Tech, Computer Science and Engineering | K L University | 2020')
-SimpleDocTemplate(str(out), pagesize=A4, rightMargin=17*mm, leftMargin=17*mm, topMargin=14*mm, bottomMargin=12*mm, title='Gopi Venkata Ajay Tammana – Public Resume', author='Gopi Venkata Ajay Tammana').build(story)
-print(out)
+paragraph('B.Tech, Computer Science and Engineering | K L University | 2020')
+
+SimpleDocTemplate(str(OUT), pagesize=A4, rightMargin=15*mm, leftMargin=15*mm, topMargin=13*mm, bottomMargin=13*mm, title='Gopi Venkata Ajay Tammana - Public Resume', author='Gopi Venkata Ajay Tammana').build(story)
+print(OUT)

@@ -11,6 +11,10 @@ describe('portfolio navigation', () => {
     mount()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Gopi Venkata Ajay Tammana')
     expect(screen.getByText('Software Engineer 2 at JPMorganChase')).toBeInTheDocument()
+    expect(screen.getByText('56–62%')).toBeInTheDocument()
+    expect(screen.getByText('~90%')).toBeInTheDocument()
+    expect(screen.getByText('XState')).toBeInTheDocument()
+    expect(screen.getByText('JPMC AWS AI League')).toBeInTheDocument()
     const links = screen.getAllByRole('link', {name:'Download Resume'})
     expect(links.length).toBeGreaterThan(0)
     for (const link of links) {
