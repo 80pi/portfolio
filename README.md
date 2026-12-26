@@ -33,17 +33,17 @@ npm run preview
 - Responsive light-first UI, selectable dark theme, local theme preference.
 - Experience timeline, React-focused skills, measurable career outcomes.
 - Four standalone project routes with source links and clearly labelled illustrative previews.
-- Public-safe downloadable résumé, generated from verified profile details. Review all copy and résumé before publishing.
+- Public-safe downloadable resume, generated from verified profile details. Review all copy and resume before publishing.
 - Accessible labeled form, native validation, submission feedback and request lock. Successful responses clear the form; failed responses preserve it.
 - No backend/database or runtime credentials. Formspree receives visitor-submitted contact information only when configured; LinkedIn is the fallback.
 
-## Configure your contact form before publishing
+## Contact form integration
 
-1. Create a free Formspree account at [formspree.io](https://formspree.io/) and verify your recipient email.
-2. Create a form and copy its public form ID (the portion after `/f/`).
-3. Copy `.env.example` to `.env.local` and fill in `VITE_FORMSPREE_ID`. Restart Vite or rebuild. The form ID is public, not a secret.
-4. Test a real submission and confirm the email arrives in your inbox. Check spam settings and quota; the free plan currently permits 50 submissions/month (see Formspree's current pricing).
-5. Never commit personal credentials or a raw recipient email. Until configured, the form explicitly reports that it is unavailable; it never pretends to send a message.
+The supplied Formspree endpoint is configured by default in the React contact component. The existing AJAX POST implementation sends FormData and handles failures, pending requests and successful resets without adding another SDK. The public form ID is not a secret.
+
+1. Confirm the recipient email is verified in the Formspree dashboard.
+2. To use a different form, copy `.env.example` to `.env.local` and set `VITE_FORMSPREE_ID`. Restart Vite or rebuild.
+3. Test a real submission and confirm the email arrives in your inbox. Check spam settings and the current plan quota. Never commit personal credentials or a raw recipient email.
 
 The development tests use mocked HTTP responses; they do not send mail or prove actual inbox delivery.
 
@@ -51,8 +51,8 @@ The development tests use mocked HTTP responses; they do not send mail or prove 
 
 1. Connect this GitHub repository to a new Pages project.
 2. Choose Vite/React; build command `npm run build`, output directory `dist`.
-3. Configure the build variable `VITE_FORMSPREE_ID` once the form is verified.
-4. Deploy and test each direct case-study URL, contact form and résumé. The included `public/_redirects` supplies SPA routing fallback. Update domain-dependent metadata and sitemap when the final URL is known.
+3. The supplied Formspree ID is already set; optionally override it with the build variable `VITE_FORMSPREE_ID`.
+4. Deploy and test each direct case-study URL, contact form and resume. The included `public/_redirects` supplies SPA routing fallback. Update domain-dependent metadata and sitemap when the final URL is known.
 
 ## Update content
 
@@ -61,7 +61,7 @@ The development tests use mocked HTTP responses; they do not send mail or prove 
 - `src/ContactForm.tsx` — contact behavior.
 - `src/styles.css` — visual tokens, responsive styles and project illustrations.
 - `public/portrait.webp` — the approved, optimized smart-casual portrait.
-- `public/gopi-tammana-resume.pdf` — public résumé. Update editable content in `scripts/create_resume.py`, optionally install Python ReportLab, then run `python3 scripts/create_resume.py`.
+- `public/gopi-tammana-resume.pdf` — public resume. Update editable content in `scripts/create_resume.py`, optionally install Python ReportLab, then run `python3 scripts/create_resume.py`.
 
 Project case-study illustrations are conceptual, not screenshots of deployed applications. Practice repositories are identified as such.
 

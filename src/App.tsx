@@ -18,7 +18,7 @@ function SocialLinks({ contact = false }: { contact?: boolean }) {
   </div>
 }
 function ResumeLink({ compact = false }: { compact?:boolean }) {
-  return <a className={compact ? 'button outline compact' : 'button outline'} href="/gopi-tammana-resume.pdf" download aria-label="Download résumé"><Download size={17}/> Résumé</a>
+  return <a className={compact ? 'button outline compact' : 'button outline'} href="/gopi-tammana-resume.pdf" download aria-label="Download Resume"><Download size={17}/> Resume</a>
 }
 function Header() {
   const [open, setOpen] = useState(false)

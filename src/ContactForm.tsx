@@ -3,9 +3,10 @@ import { ArrowUpRight, CheckCircle2, LoaderCircle } from 'lucide-react'
 
 type Send = (url: string, init: RequestInit) => Promise<{ ok: boolean }>
 type Status = { kind: 'idle' | 'sending' | 'success' | 'error'; message?: string }
+const defaultFormId = 'xnpvlbaw' // Public Formspree form ID, not a secret.
 const reasons = ['Job opportunity', 'Project collaboration', 'Professional networking', 'Other']
 
-export default function ContactForm({ formId = import.meta.env.VITE_FORMSPREE_ID || '', send = fetch }: { formId?: string; send?: Send }) {
+export default function ContactForm({ formId = import.meta.env.VITE_FORMSPREE_ID || defaultFormId, send = fetch }: { formId?: string; send?: Send }) {
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const pending = useRef(false)
 

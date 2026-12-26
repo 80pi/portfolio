@@ -11,7 +11,12 @@ describe('portfolio navigation', () => {
     mount()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Gopi Venkata Ajay Tammana')
     expect(screen.getByText('Software Engineer 2 at JPMorganChase')).toBeInTheDocument()
-    expect(screen.getAllByRole('link', {name:'Download résumé'}).every(link => link.getAttribute('href') === '/gopi-tammana-resume.pdf')).toBe(true)
+    const links = screen.getAllByRole('link', {name:'Download Resume'})
+    expect(links.length).toBeGreaterThan(0)
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', '/gopi-tammana-resume.pdf')
+      expect(link).toHaveTextContent('Resume')
+    }
     expect(document.body.textContent).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|\b(?:\+91[\s-]?)?\d{10}\b/i)
   })
   it('renders a case study at its direct route', () => {
