@@ -1,0 +1,4 @@
+interface:
+  display_name: "Portfolio Builder"
+  short_description: "Build an adaptable recruiter-ready portfolio"
+  default_prompt: "Use $portfolio-builder to plan and build a professional portfolio from my resume and preferences."

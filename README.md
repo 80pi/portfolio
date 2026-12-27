@@ -2,6 +2,18 @@
 
 A React-first personal portfolio for recruiters and engineers. The homepage makes career context, impact, skills, awards and credentials easy to scan. Four individual case studies describe actual public repositories, including their limitations. No confidential employer data, phone number or recipient email is included.
 
+## Build your own portfolio with the Portfolio Builder skill
+
+This repository includes a reusable, agent-friendly workflow based on the process used to create this site. It asks about your career, goals, design preferences, technology, privacy, contact form, and hosting before implementing a personalized portfolio.
+
+- [Portfolio Builder skill](.agents/skills/portfolio-builder/SKILL.md)
+- [Discovery questions](.agents/skills/portfolio-builder/references/discovery.md)
+- [Design, engineering, and deployment guidance](.agents/skills/portfolio-builder/references/implementation.md)
+
+Copy the entire `.agents/skills/portfolio-builder/` directory into your own agent's supported skills location, or provide the skill and its two reference files directly to an AI coding assistant. Start with: **Use the portfolio-builder skill to plan and build my portfolio using my resume, goals, technology stack, and preferred design. Ask me about any major missing details before coding.**
+
+The workflow is adaptable; do not reuse this site's personal information, profile images, resume, or contact endpoint. Optional companion skill links are included in the implementation guide. No companion installation is required.
+
 ## Stack
 
 - React + TypeScript, Vite and React Router
@@ -60,7 +72,7 @@ The development tests use mocked HTTP responses; they do not send mail or prove 
 - `src/App.tsx` — shared layout, sections and route views.
 - `src/ContactForm.tsx` — contact behavior.
 - `src/styles.css` — visual tokens, responsive styles and project illustrations.
-- `public/portrait.webp` — the approved, optimized smart-casual portrait.
+- `public/portrait-casual.webp` — the approved, optimized smart-casual portrait.
 - `public/gopi-tammana-resume.pdf` — public resume. Update editable content in `scripts/create_resume.py`, optionally install Python ReportLab, then run `python3 scripts/create_resume.py`.
 
 Project case-study illustrations are conceptual, not screenshots of deployed applications. Practice repositories are identified as such.
