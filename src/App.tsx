@@ -61,7 +61,7 @@ function Hero() {
       <p className="hero-location"><MapPin size={16}/>{profile.location}</p>
     </div>
     <div className="hero-portrait">
-      <div className="portrait-frame"><img src="/portrait.webp" alt="Gopi Venkata Ajay Tammana in a navy smart-casual shirt" width="900" height="1125" fetchPriority="high"/><div className="portrait-caption"><span>FRONT-END ENGINEERING</span><span className="portrait-clock"><span className="tiny-dot"/> React.js specialist</span></div></div>
+      <div className="portrait-frame"><img src="/portrait-casual.webp" alt="Gopi Venkata Ajay Tammana in a tan smart-casual overshirt" width="900" height="1125" fetchPriority="high"/><div className="portrait-caption"><span>FRONT-END ENGINEERING</span><span className="portrait-clock"><span className="tiny-dot"/> React.js specialist</span></div></div>
       <div className="portrait-edge" aria-hidden="true"/>
     </div>
   </section>
